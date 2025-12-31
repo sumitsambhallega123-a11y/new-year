@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Happy New Year 2026✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+:root {
+  --pink: #ff5fd2;
+  --gold: #ffd700;
+  --glass: rgba(255,255,255,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  /* height: 100vh; */
+  background: radial-gradient(circle at top left, #ff5fd2, #3a1c71, #000);
+  /* overflow: hidden; */
+  color: white;
+}
+
+/* Aurora overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: aurora 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes aurora {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Fireworks canvas */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Center */
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  max-width: 440px;
+  padding: 36px;
+  border-radius: 28px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 0 40px rgba(255,95,210,0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.12);
+  animation: rise 1.6s ease forwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1 {
+  font-size: 2.3rem;
+  text-shadow: 0 0 20px var(--pink);
+  line-height: 50px;
+}
+
+h2 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #ffe0f6;
+}
+
+button {
+  margin-top: 22px;
+  padding: 14px 34px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background: linear-gradient(45deg, var(--pink), var(--gold));
+  color: #000;
+  box-shadow: 0 0 30px rgba(255,215,0,0.6);
+  transition: transform .3s, box-shadow .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px rgba(255,215,0,0.9);
+}
+
+.wishes {
+  margin-top: 26px;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  min-height: 180px;
+}
+
+.share {
+  display: none;
+  margin-top: 18px;
+  animation: fade .8s ease forwards;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+footer {
+  margin-top: 16px;
+  font-size: .9rem;
+  opacity: .85;
+}
+@media (max-width: 380px) {
+  .card {
+    border-radius: 20px;
+  }
+
+  footer {
+    font-size: 0.8rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fx"></canvas>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<div class="container">
+  <div class="card">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+    <h2 id="subtitle">Something heartfelt for you 💖</h2>
+
+    <button onclick="start()">Begin the Moment ✨</button>
+
+    <div class="wishes" id="wishes"></div>
+
+    <!-- <div class="share" id="share">
+      <button onclick="share()">Share on WhatsApp 💚</button>
+      <footer>Made with ❤️ to be remembered</footer>
+    </div> -->
+  </div>
+</div>
+
+<script>
+/* Personalization */
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+if (name) {
+  document.getElementById("subtitle").innerText = `Dear ${name} 💖`;
+}
+
+/* Typing */
+const lines = [
+  "This year… may life be gentle with you 🌸",
+  "Har din thoda aur bright ho ✨",
+  "Jo cheez tum deserve karte ho, wo tumhe mile 🤍",
+  "Jo khushi aani hai — wo ruk ke na aaye 💫",
+  "",
+  "You truly matter. Happy New Year 🥂",
+  "This year… may life be gentle with you 🌸",
+  "Har din thoda aur bright ho ✨",
+  "Jo cheez tum deserve karte ho, wo tumhe mile 🤍",
+  "Jo khushi aani hai — wo ruk ke na aaye 💫",
+  "",
+  "You truly matter. Happy New Year 🥂",
+  "This year… may life be gentle with you 🌸",
+  "Har din thoda aur bright ho ✨",
+  "Jo cheez tum deserve karte ho, wo tumhe mile 🤍",
+  "Jo khushi aani hai — wo ruk ke na aaye 💫",
+  "",
+  "You truly matter. Happy New Year 🥂",
+  "This year… may life be gentle with you 🌸",
+  "Har din thoda aur bright ho ✨",
+  "Jo cheez tum deserve karte ho, wo tumhe mile 🤍",
+  "Jo khushi aani hai — wo ruk ke na aaye 💫",
+  "",
+  "You truly matter. Happy New Year 🥂",
+  "This year… may life be gentle with you 🌸",
+  "Har din thoda aur bright ho ✨",
+  "Jo cheez tum deserve karte ho, wo tumhe mile 🤍",
+  "Jo khushi aani hai — wo ruk ke na aaye 💫",
+  "",
+  "You truly matter. Happy New Year 🥂",
+];
+
+let l = 0, c = 0;
+const speed = 38;
+const box = document.getElementById("wishes");
+
+function type() {
+  if (l < lines.length) {
+    if (c < lines[l].length) {
+      box.innerHTML += lines[l][c++];
+      setTimeout(type, speed);
+    } else {
+      box.innerHTML += "<br>";
+      l++; c = 0;
+      setTimeout(type, 500);
+    }
+  } else {
+    document.getElementById("share").style.display = "block";
+  }
+}
+
+function start() {
+  document.getElementById("music").play();
+  box.innerHTML = "";
+  l = c = 0;
+  type();
+}
+
+/* WhatsApp Share */
+function share() {
+  const url = encodeURIComponent(location.href);
+  const msg = encodeURIComponent(
+    "💖 I wanted you to feel something special this New Year ✨\nOpen this 🎆👇\n"
+  );
+  window.open(`https://wa.me/?text=${msg}${url}`);
+}
+
+/* Fireworks (soft & classy) */
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+window.onresize = () => {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+};
+
+let sparks = [];
+
+function boom() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.6;
+  const hue = Math.random() * 360;
+  for (let i = 0; i < 40; i++) {
+    sparks.push({
+      x, y,
+      vx: (Math.random() - .5) * 5,
+      vy: (Math.random() - .5) * 5,
+      life: 80,
+      color: `hsl(${hue},100%,60%)`
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (Math.random() < 0.04) boom();
+  sparks.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    ctx.globalAlpha = p.life / 80;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, 3, 3);
+  });
+  sparks = sparks.filter(p => p.life > 0);
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
